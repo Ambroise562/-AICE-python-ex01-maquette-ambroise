@@ -1,28 +1,26 @@
-def solution(board):
-    n = len(board) 
-    n_ac = 0 
-    n_exist = sum([sum(i) for i in board])*6
+def solution(board) :
+    total = 0
+    n , c = len (board) , len(board[0])
 
-    #lignes
+
+    #Compter le dessus et le dessous
     for i in range(n):
-        for j in range (len(board[i])-1) :
-            n_ac += min (board [i][j] , board [i][j+1])
+        for j in range(c) :
+            if board != 0 : total += 2 
 
-    #colonnes
-    for   i in range (n-1):
-        for j in range (len(board[i])) :
-            n_ac += min (board [i][j] , board [i+1][j])
+    #Faces latérales
+    for i in range (c) : total += board[0][i] + board[-1][i]
+    for i in range (n) : total += board[i][0] + board[i][0]
 
-    #hauteurs 
-    for i in range (n):
-        for j in range (len(board[i])) :
-            if board [i][j] > 0 : n_ac += board [i][j]-1
 
-    total = n_exist - n_ac*2
+    #Faces visibles des grands batiments
+    for i in range(n):
+        for j in range(c-1) : total += abs(board[i][j] - board[i][j+1])
+
+    for i in range(n-1):
+        for j in range(c) : total += abs(board[i][j] - board[i+1][j])
 
     return total
 
-
-
-
+print(solution([[1,2],[0,1]]))
 
